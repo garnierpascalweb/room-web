@@ -4,6 +4,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 const PRICING_URL = 'http://localhost/rooms/api/pricing.php';
 
@@ -19,10 +20,7 @@ interface Quote {
 }
 
 type Pricing =
-  | { state: 'idle' }
-  | { state: 'loading' }
-  | { state: 'error' }
-  | { state: 'ok'; quote: Quote };
+  { state: 'idle' } | { state: 'loading' } | { state: 'error' } | { state: 'ok'; quote: Quote };
 
 // Date locale au format AAAA-MM-JJ (toISOString décalerait le jour)
 const iso = (d: Date) =>
@@ -53,7 +51,9 @@ export class Reservation {
   readonly min = iso(this.now);
   readonly max = iso(new Date(this.now.getFullYear() + 1, this.now.getMonth(), this.now.getDate()));
 
-  private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
+  private readonly value = toSignal(this.form.valueChanges, {
+    initialValue: this.form.getRawValue(),
+  });
   readonly arrival = computed(() => this.value().date_arrivee || this.min);
   readonly nights = computed(() => {
     const { date_arrivee: a, date_depart: d } = this.value();
@@ -98,7 +98,8 @@ export class Reservation {
   readonly detail = computed(() => {
     const p = this.pricing();
     if (p.state === 'loading') return 'Calcul du tarif en cours';
-    if (p.state === 'error') return 'Tarif indisponible. Il vous sera confirmé par retour de message.';
+    if (p.state === 'error')
+      return 'Tarif indisponible. Il vous sera confirmé par retour de message.';
     if (p.state === 'idle') return 'Le tarif dépend de vos dates';
 
     const { nightlyPrices, totalBeforeDiscount, discountPercent, discountAmount } = p.quote;
@@ -120,21 +121,34 @@ export class Reservation {
     this.status.set(null);
     if (this.form.invalid || !this.nights()) {
       this.form.markAllAsTouched();
-      this.status.set({ ok: false, text: 'Merci de vérifier vos dates, votre nom et votre email.' });
+      this.status.set({
+        ok: false,
+        text: 'Merci de vérifier vos dates, votre nom et votre email.',
+      });
       return;
     }
-    this.sending.set(true);
-    this.http.post<{ message: string }>('api/reservation.php', this.form.getRawValue()).subscribe({
-      next: ({ message }) => {
-        this.status.set({ ok: true, text: message });
-        this.form.reset();
-        this.sending.set(false);
-      },
-      error: (e: HttpErrorResponse) => {
-        const text = e.error?.message ?? "L'envoi a échoué";
-        this.status.set({ ok: false, text });
-        this.sending.set(false);
-      },
-    });
+    if (environment.features.booking) {
+      this.sending.set(true);
+      this.http
+        .post<{ message: string }>('api/reservation.php', this.form.getRawValue())
+        .subscribe({
+          next: ({ message }) => {
+            this.status.set({ ok: true, text: message });
+            this.form.reset();
+            this.sending.set(false);
+          },
+          error: (e: HttpErrorResponse) => {
+            const text = e.error?.message ?? "L'envoi a échoué";
+            this.status.set({ ok: false, text });
+            this.sending.set(false);
+          },
+        });
+    } else {
+       this.status.set({
+        ok: false,
+        text: 'Réservation en ligne désactivée.',
+      });
+      return;
+    }
   }
 }

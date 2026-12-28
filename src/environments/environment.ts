@@ -3,5 +3,7 @@ export const environment = {
 
   api: {},
 
-  features: {},
+  features: {
+    booking:false
+  },
 };
