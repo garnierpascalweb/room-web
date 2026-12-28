@@ -1,7 +1,9 @@
 export const environment = {
-  name: 'prod',
+  name: 'dev',
 
-  api: {},
+  api: {
+    pricing: "http://localhost/rooms/api/pricing.php"
+  },
 
   features: {
     booking:false

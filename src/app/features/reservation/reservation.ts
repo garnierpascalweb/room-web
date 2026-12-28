@@ -6,7 +6,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-const PRICING_URL = 'http://localhost/rooms/api/pricing.php';
+const PRICING_URL = environment.api.pricing;
 
 interface Quote {
   checkin: string;
