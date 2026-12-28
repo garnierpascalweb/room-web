@@ -1,0 +1,17 @@
+<section class="gallery-section" id="photos">
+    <div class="wrap">
+      <div class="center">
+        <span class="section-kicker">En images</span>
+        <h2 class="section-title">Découvrez les lieux</h2>
+        <p class="section-intro">Le studio, la résidence et les environs : un aperçu de votre prochain séjour.</p>
+      </div>
+      <div class="gallery">
+      <button *ngFor="let p of photos" type="button" [attr.aria-label]="p.label" (click)="selected.set(p)">
+          <img [src]="p.src" [alt]="p.alt" loading="lazy">
+        </button>
+      </div>
+    </div>
+  </section>
+<ng-container *ngIf="selected() as photo">
+  <app-lightbox [src]="photo.src" [alt]="photo.alt" (closed)="selected.set(null)" />
+</ng-container>

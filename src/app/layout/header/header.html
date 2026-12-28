@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#accueil" aria-label="Studio Les Bréguières, accueil">
+      <strong>Les Bréguières</strong>
+      <span>Cagnes-sur-Mer · Côte d'Azur</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" [attr.aria-expanded]="open()" (click)="open.set(!open())">{{ open() ? '×' : '☰' }}</button>
+    <nav class="nav-links" [class.open]="open()" (click)="open.set(false)" aria-label="Navigation principale">
+      <a href="#studio">Le studio</a>
+      <a href="#photos">Photos</a>
+      <a href="#emplacement">Emplacement</a>
+      <a href="#reservation">Réservation</a>
+      <a class="nav-cta" href="#contact">Nous contacter</a>
+    </nav>
+  </div>
+</header>

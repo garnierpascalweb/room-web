@@ -1,0 +1,55 @@
+<section class="reservation-section" id="reservation">
+    <div class="wrap">
+      <div class="center">
+        <span class="section-kicker">Votre séjour</span>
+        <h2 class="section-title">Demande de réservation</h2>
+        <p class="section-intro">Choisissez vos dates pour obtenir une estimation du prix de votre séjour. Les réservations sont ouvertes jusqu'à un an à l'avance.</p>
+      </div>
+
+
+      <div class="form-alert" *ngIf="status() as s" [class.success]="s.ok" [class.error]="!s.ok" role="alert">{{ s.text }}</div>
+
+      <form class="reservation-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <input class="hp" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="reservation-grid">
+          <div class="form-field">
+            <label for="date_arrivee">Date d'arrivée</label>
+            <input type="date" id="date_arrivee" formControlName="date_arrivee"
+                   [min]="min" [max]="max" required>
+          </div>
+          <div class="form-field">
+            <label for="date_depart">Date de départ</label>
+            <input type="date" id="date_depart" formControlName="date_depart"
+                   [min]="arrival()" [max]="max" required>
+          </div>
+
+          <div class="price-summary" aria-live="polite">
+            <div>
+              <span id="nights-label">{{ label() }}</span>
+              <strong id="price-total">{{ total() }}</strong>
+            </div>
+            <span id="price-detail">{{ detail() }}</span>
+          </div>
+
+          <div class="form-field">
+            <label for="nom">Votre nom</label>
+            <input type="text" id="nom" formControlName="nom" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Votre adresse email</label>
+            <input type="email" id="email" formControlName="email" autocomplete="email" required>
+          </div>
+          <div class="form-field full">
+            <label for="telephone">Téléphone (facultatif)</label>
+            <input type="tel" id="telephone" formControlName="telephone" autocomplete="tel">
+          </div>
+          <div class="form-field full">
+            <label for="message">Un message ou une précision ? (facultatif)</label>
+            <textarea id="message" formControlName="message"></textarea>
+          </div>
+        </div>
+        <p class="form-note">Cette demande ne constitue pas une réservation confirmée. Les disponibilités et le prix définitif seront validés par retour de message.</p>
+        <button class="button reservation-submit" type="submit" [disabled]="sending()">{{ sending() ? 'Envoi…' : 'Envoyer ma demande' }}</button>
+      </form>
+    </div>
+  </section>
