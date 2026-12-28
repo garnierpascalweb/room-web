@@ -131,7 +131,7 @@ export class Reservation {
         this.sending.set(false);
       },
       error: (e: HttpErrorResponse) => {
-        const text = e.error?.message ?? "L'envoi a échoué. Contactez-nous par email ou téléphone.";
+        const text = e.error?.message ?? "L'envoi a échoué";
         this.status.set({ ok: false, text });
         this.sending.set(false);
       },
