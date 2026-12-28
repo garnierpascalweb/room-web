@@ -16,7 +16,13 @@ import { Footer } from './layout/footer/footer';
   template: `
     <app-header />
     <main>
-      <app-hero /> <app-quick-facts /> <app-about /> <app-gallery /> <app-location /> <app-reservation /> <app-contact />
+      <app-hero />
+      <app-quick-facts />
+      <app-about />
+      <app-gallery />
+      <app-location />
+      <app-reservation />
+      <!-- <app-contact /> -->
     </main>
     <app-footer />
   `,
