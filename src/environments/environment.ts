@@ -6,6 +6,7 @@ export const environment = {
   },
 
   features: {
+    tarification:false,
     booking:false
   },
 };
